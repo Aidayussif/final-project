@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn About Climate Change | GreenGH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #27ae60;
+            --primary-dark: #219653;
+            --secondary: #2d9cdb;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --text: #333333;
+            --accent: #eb5757;
+            --bg-green: rgba(39, 174, 96, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        [data-theme="dark"] {
+            --dark: #f5f5f5;
+            --light: #1a1a1a;
+            --text: #e0e0e0;
+            --bg-green: rgba(39, 174, 96, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+            transition: background-color 0.5s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] header {
+            background-color: rgba(26, 26, 26, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+        }
+
+        .logo img {
+            height: 40px;
+            transition: transform 0.5s ease;
+        }
+
+        .logo:hover img {
+            transform: rotate(15deg);
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-left: 20px;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .learn-hero {
+            position: relative;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('learn hero.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .learn-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .learn-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 1s ease;
+        }
+
+        .learn-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            text-shadow: none;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        /* Topics Section */
+        .topics-section {
+            background-color: var(--bg-green);
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        [data-theme="dark"] .topic-card {
+            background: #222;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-10px) rotateY(5deg) rotateX(5deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .topic-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .topic-card p {
+            margin-bottom: 20px;
+        }
+
+        .topic-content {
+            padding: 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background-color: var(--light);
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] .quiz-container {
+            background: #222;
+        }
+
+        .quiz-question {
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .quiz-question.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .quiz-question h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        [data-theme="dark"] .quiz-option {
+            background: #333;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .quiz-option input {
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .quiz-option label {
+            cursor: pointer;
+            flex-grow: 1;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .quiz-progress {
+            height: 6px;
+            background: var(--light);
+            border-radius: 3px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .quiz-progress {
+            background: #333;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            width: 0;
+            transition: width 0.5s ease;
+        }
+
+        .quiz-results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .quiz-results h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .quiz-results p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        /* Infographics Section */
+        .infographics-section {
+            background-color: var(--bg-green);
+        }
+
+        .infographics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .infographic-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        [data-theme="dark"] .infographic-card {
+            background: #222;
+        }
+
+        .infographic-card:hover {
+            transform: translateY(-10px) rotateY(5deg) rotateX(5deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .infographic-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .infographic-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .infographic-card:hover .infographic-image img {
+            transform: scale(1.1);
+        }
+
+        .infographic-content {
+            padding: 20px;
+        }
+
+        .infographic-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: var(--transition);
+        }
+
+        .download-btn:hover {
+            color: var(--primary-dark);
+            transform: translateX(5px);
+        }
+
+        /* Videos Section */
+        .videos-section {
+            background-color: var(--light);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .video-card {
+            background: #222;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .video-info p {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        /* Add this for dark mode footer */
+        [data-theme="dark"] footer {
+            background-color: #111;
+            color: #e0e0e0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .footer-col p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            transform: translateX(5px);
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(25, 25);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background-color: var(--light);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: right 0.4s ease;
+            padding: 80px 30px 30px;
+            overflow-y: auto;
+        }
+
+        [data-theme="dark"] .mobile-menu {
+            background-color: #222;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-links {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .mobile-links li {
+            margin-bottom: 20px;
+        }
+
+        .mobile-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] .mobile-links a {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .learn-hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .learn-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .quiz-container {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .learn-hero {
+                height: 50vh;
+            }
+
+            .learn-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .learn-hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="https://via.placeholder.com/40x40" alt="GreenGH Logo">
+                    <span class="logo-text">GreenGH</span>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="learn.html" class="active">Learn</a></li>
+                    <li><a href="act.html">Act Now</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </ul>
+                
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" id="closeMenu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="learn.html" class="active">Learn</a></li>
+            <li><a href="act.html">Act Now</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+                <button claiss="theme-toggle" id="mobileThemeToggle">
+                    <i class="fas fa-moon"></i> Toggle Theme
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="learn-hero">
+        <div class="container">
+            <div class="learn-hero-content">
+                <h1>Learn About Climate Change</h1>
+                <p>Explore comprehensive resources to understand climate science, impacts, and solutions specific to Ghana and beyond</p>
+                <a href="#topics" class="btn">Explore Topics</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section class="section topics-section" id="topics">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Climate Change Topics</h2>
+                <p>Dive deep into key aspects of climate change with our comprehensive resources</p>
+            </div>
+            
+            <div class="topics-grid">
+                <div class="topic-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="topic-content">
+                        <h3>The Science of Climate Change</h3>
+                        <p>Understand the fundamental mechanisms driving global warming and how human activities are accelerating climate change.</p>
+                        <div class="btn-group">
+                            <a href="science.html" class="btn btn-sm btn-icon"><i class="fas fa-book-open"></i> Read Guide</a>
+                            <a href="#infographics" class="btn btn-sm btn-outline btn-icon"><i class="fas fa-chart-bar"></i> View Infographics</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="topic-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="topic-content">
+                        <h3>Climate Impacts in Ghana</h3>
+                        <p>Explore how rising temperatures, changing rainfall patterns, and sea level rise are affecting different regions of Ghana.</p>
+                        <div class="btn-group">
+                            <a href="impacts.html" class="btn btn-sm btn-icon"><i class="fas fa-map-marked-alt"></i> Regional Impacts</a>
+                            <a href="#videos" class="btn btn-sm btn-outline btn-icon"><i class="fas fa-video"></i> Watch Videos</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="topic-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="topic-content">
+                        <h3>Climate Solutions</h3>
+                        <p>Discover practical solutions being implemented in Ghana and how you can contribute to climate action.</p>
+                        <div class="btn-group">
+                            <a href="solutions.html" class="btn btn-sm btn-icon"><i class="fas fa-lightbulb"></i> View Solutions</a>
+                            <a href="renewable-energy.html" class="btn btn-sm btn-outline btn-icon"><i class="fas fa-solar-panel"></i> Renewable Energy</a>
+                            <a href="sustainable-agriculture.html" class="btn btn-sm btn-outline btn-icon"><i class="fas fa-seedling"></i> Sustainable Agriculture</a>
+                            <a href="waste-management.html" class="btn btn-sm btn-outline btn-icon"><i class="fas fa-recycle"></i> Waste Management</a>
+                            <a href="policy-advocacy.html" class="btn btn-sm btn-outline btn-icon"><i class="fas fa-balance-scale"></i> Policy & Advocacy</a>
+                            <a href="community-action.html" class="btn btn-sm btn-outline btn-icon"><i class="fas fa-users"></i> Community Action</a>
+                            <a href="take-action.html" class="btn btn-sm btn-outline btn-icon"><i class="fas fa-hands-helping"></i> Take Action</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="section quiz-section" id="quiz">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Test Your Climate Knowledge</h2>
+                <p>Take our interactive quiz to assess your understanding of climate change</p>
+            </div>
+            
+            <div class="quiz-container" data-aos="fade-up">
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgress"></div>
+                </div>
+                
+                <form id="climateQuiz">
+                    <!-- Question 1 -->
+                    <div class="quiz-question active" id="question1">
+                        <h3>1. What is the primary greenhouse gas responsible for recent climate change?</h3>
+                        <div class="quiz-options">
+                            <div class="quiz-option">
+                                <input type="radio" name="q1" id="q1a" value="a">
+                                <label for="q1a">Carbon Dioxide (CO₂)</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q1" id="q1b" value="b">
+                                <label for="q1b">Oxygen (O₂)</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q1" id="q1c" value="c">
+                                <label for="q1c">Nitrogen (N₂)</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q1" id="q1d" value="d">
+                                <label for="q1d">Water Vapor (H₂O)</label>
+                            </div>
+                        </div>
+                        <div class="quiz-navigation">
+                            <button type="button" class="btn btn-outline" disabled>Previous</button>
+                            <button type="button" class="btn" onclick="nextQuestion(1)">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div class="quiz-question" id="question2">
+                        <h3>2. Which sector contributes the most to greenhouse gas emissions in Ghana?</h3>
+                        <div class="quiz-options">
+                            <div class="quiz-option">
+                                <input type="radio" name="q2" id="q2a" value="a">
+                                <label for="q2a">Agriculture</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q2" id="q2b" value="b">
+                                <label for="q2b">Energy (electricity/heat production)</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q2" id="q2c" value="c">
+                                <label for="q2c">Transportation</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q2" id="q2d" value="d">
+                                <label for="q2d">Industry</label>
+                            </div>
+                        </div>
+                        <div class="quiz-navigation">
+                            <button type="button" class="btn btn-outline" onclick="prevQuestion(2)">Previous</button>
+                            <button type="button" class="btn" onclick="nextQuestion(2)">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div class="quiz-question" id="question3">
+                        <h3>3. What percentage of climate scientists agree that humans are causing climate change?</h3>
+                        <div class="quiz-options">
+                            <div class="quiz-option">
+                                <input type="radio" name="q3" id="q3a" value="a">
+                                <label for="q3a">50-60%</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q3" id="q3b" value="b">
+                                <label for="q3b">70-80%</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q3" id="q3c" value="c">
+                                <label for="q3c">90-100%</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q3" id="q3d" value="d">
+                                <label for="q3d">Scientists are evenly divided</label>
+                            </div>
+                        </div>
+                        <div class="quiz-navigation">
+                            <button type="button" class="btn btn-outline" onclick="prevQuestion(3)">Previous</button>
+                            <button type="button" class="btn" onclick="nextQuestion(3)">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 4 -->
+                    <div class="quiz-question" id="question4">
+                        <h3>4. How much has Ghana's average temperature increased since 1960?</h3>
+                        <div class="quiz-options">
+                            <div class="quiz-option">
+                                <input type="radio" name="q4" id="q4a" value="a">
+                                <label for="q4a">0.5°C</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q4" id="q4b" value="b">
+                                <label for="q4b">1.0°C</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q4" id="q4c" value="c">
+                                <label for="q4c">1.5°C</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q4" id="q4d" value="d">
+                                <label for="q4d">No significant change</label>
+                            </div>
+                        </div>
+                        <div class="quiz-navigation">
+                            <button type="button" class="btn btn-outline" onclick="prevQuestion(4)">Previous</button>
+                            <button type="button" class="btn" onclick="nextQuestion(4)">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 5 -->
+                    <div class="quiz-question" id="question5">
+                        <h3>5. Which of these is NOT a major impact of climate change in Ghana?</h3>
+                        <div class="quiz-options">
+                            <div class="quiz-option">
+                                <input type="radio" name="q5" id="q5a" value="a">
+                                <label for="q5a">Coastal erosion</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q5" id="q5b" value="b">
+                                <label for="q5b">More predictable rainfall patterns</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q5" id="q5c" value="c">
+                                <label for="q5c">Declining cocoa yields</label>
+                            </div>
+                            <div class="quiz-option">
+                                <input type="radio" name="q5" id="q5d" value="d">
+                                <label for="q5d">Increased frequency of extreme weather</label>
+                            </div>
+                        </div>
+                        <div class="quiz-navigation">
+                            <button type="button" class="btn btn-outline" onclick="prevQuestion(5)">Previous</button>
+                            <button type="button" class="btn" onclick="submitQuiz()">Submit</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="quiz-results" id="quizResults">
+                    <h3>Your Quiz Results</h3>
+                    <div class="score-display" id="scoreDisplay">0/5</div>
+                    <p id="resultMessage"></p>
+                    <button class="btn" onclick="resetQuiz()">Take Again</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infographics Section -->
+    <section class="section infographics-section" id="infographics">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Climate Infographics</h2>
+                <p>Visual representations of complex climate data and concepts</p>
+            </div>
+            
+            <div class="infographics-grid">
+                <!-- Row 1 -->
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="infographic-image">
+                        <img src="info-1.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Global Temperature Rise</h3>
+                        <p>Visualizing the steady increase in global temperatures since the industrial revolution.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="infographic-image">
+                        <img src="info-2.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Ghana's Carbon Footprint</h3>
+                        <p>Breakdown of Ghana's greenhouse gas emissions by sector and source.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="infographic-image">
+                        <img src="info-3.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Deforestation in Ghana</h3>
+                        <p>Annual forest cover loss and its impact on carbon sequestration.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <!-- Row 2 -->
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="infographic-image">
+                        <img src="info-4.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Renewable Energy Potential</h3>
+                        <p>Ghana's capacity for solar, wind, and other renewable energy sources.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="infographic-image">
+                        <img src="info-5.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Climate Vulnerabilities</h3>
+                        <p>Regions of Ghana most vulnerable to climate change impacts.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="infographic-image">
+                        <img src="info-6.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Water Resources at Risk</h3>
+                        <p>Projected changes in Ghana's water availability due to climate change.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <!-- Row 3 -->
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="infographic-image">
+                        <img src="info-7.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Agriculture Impacts</h3>
+                        <p>How climate change affects key crops in different regions of Ghana.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="infographic-image">
+                        <img src="info-8.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Energy Transition</h3>
+                        <p>Pathways for Ghana to transition to a low-carbon energy system.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="infographic-image">
+                        <img src="info-9.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Urban Heat Islands</h3>
+                        <p>Temperature differences between urban and rural areas in Ghana.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <!-- Row 4 -->
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="infographic-image">
+                        <img src="info-10.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Climate Policies</h3>
+                        <p>Overview of Ghana's national climate policies and commitments.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="infographic-image">
+                        <img src="info-11.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Coastal Erosion</h3>
+                        <p>Projected sea level rise impacts on Ghana's coastline communities.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="infographic-image">
+                        <img src="https://images.unsplash.com/photo-1502224562085-639556652f33" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Carbon Footprint Calculator</h3>
+                        <p>How individual actions contribute to greenhouse gas emissions.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <!-- Row 5 -->
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="infographic-image">
+                        <img src="info-12.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Climate Justice</h3>
+                        <p>How climate change disproportionately affects vulnerable communities.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="infographic-image">
+                        <img src="info-13.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Biodiversity at Risk</h3>
+                        <p>Species threatened by climate change in Ghana's ecosystems.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+                
+                <div class="infographic-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="infographic-image">
+                        <img src="info-14.jpg" alt="Climate Infographic">
+                    </div>
+                    <div class="infographic-content">
+                        <h3>Climate Adaptation</h3>
+                        <p>Strategies communities are using to adapt to climate impacts.</p>
+                        <a href="#" class="download-btn"><i class="fas fa-download"></i> Download (PDF)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="section videos-section" id="videos">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Climate Change Videos</h2>
+                <p>Educational videos explaining climate science, impacts, and solutions</p>
+            </div>
+            
+            <div class="videos-grid">
+                <!-- Row 1 -->
+                <div class="video-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/G4H1N_yXBiA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Climate Change Explained</h3>
+                        <p>UNDP Ghana • 5 min</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/Y3gqoDUtmt4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Ghana's Climate Challenges</h3>
+                        <p>Green Africa • 8 min</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/OVWZyDz--30" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Renewable Energy in Ghana</h3>
+                        <p>Energy Commission • 12 min</p>
+                    </div>
+                </div>
+                
+                <!-- Row 2 -->
+                <div class="video-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/SLEenW2UiUw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Coastal Erosion in Keta</h3>
+                        <p>Ghana EPA • 7 min</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/3dGhyHvUBLU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Climate Smart Agriculture</h3>
+                        <p>FAO Ghana • 10 min</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/uRE_DndxwaA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Youth Climate Activists</h3>
+                        <p>GreenGH • 6 min</p>
+                    </div>
+                </div>
+                
+                <!-- Row 3 -->
+                <div class="video-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/u46A0WKp2nk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Urban Flooding in Accra</h3>
+                        <p>AMA • 9 min</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/vG1H9Sg4lBM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Ghana's National Climate Policy</h3>
+                        <p>MESTI • 15 min</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>GreenGH</h3>
+                    <p>Working towards a sustainable and climate-resilient future for Ghana through education, advocacy, and community action.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="learn.html">Learn</a></li>
+                        <li><a href="act.html">Act Now</a></li>
+                        <li><a href="contact.html">contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Climate Topics</h3>
+                    <ul class="footer-links">
+                        <li><a href="science.html">Climate Science</a></li>
+                        <li><a href="impacts.html">Impacts in Ghana</a></li>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="policy.html">Policy & Advocacy</a></li>
+                        <li><a href="resources.html">Educational Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Climate Street, East Legon, Accra</p>
+                    <p><i class="fas fa-phone"></i> +233 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@greengigh.org</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 GreenGH. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i> for a sustainable Ghana</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const body = document.body;
+
+        // Check for saved theme preference
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            body.setAttribute('data-theme', currentTheme);
+            updateThemeIcon();
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+
+        function toggleTheme() {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            mobileThemeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light Mode' : '<i class="fas fa-moon"></i> Dark Mode';
+        }
+
+        // Quiz functionality
+        const quizProgress = document.getElementById('quizProgress');
+        const quizResults = document.getElementById('quizResults');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const resultMessage = document.getElementById('resultMessage');
+        
+        let currentQuestion = 1;
+        const totalQuestions = 5;
+        const correctAnswers = {
+            q1: 'a',
+            q2: 'b',
+            q3: 'c',
+            q4: 'b',
+            q5: 'b'
+        };
+        
+        function nextQuestion(questionNum) {
+            // Validate current question has an answer
+            const selectedOption = document.querySelector(`input[name="q${questionNum}"]:checked`);
+            if (!selectedOption && questionNum !== totalQuestions) {
+                alert('Please select an answer before proceeding.');
+                return;
+            }
+            
+            // Hide current question
+            document.getElementById(`question${questionNum}`).classList.remove('active');
+            
+            // Show next question or results if last question
+            if (questionNum < totalQuestions) {
+                document.getElementById(`question${questionNum + 1}`).classList.add('active');
+                currentQuestion = questionNum + 1;
+            } else {
+                submitQuiz();
+            }
+            
+            // Update progress bar
+            updateProgress();
+        }
+        
+        function prevQuestion(questionNum) {
+            // Hide current question
+            document.getElementById(`question${questionNum}`).classList.remove('active');
+            
+            // Show previous question
+            document.getElementById(`question${questionNum - 1}`).classList.add('active');
+            currentQuestion = questionNum - 1;
+            
+            // Update progress bar
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const progressPercent = ((currentQuestion - 1) / totalQuestions) * 100;
+            quizProgress.style.width = `${progressPercent}%`;
+        }
+        
+        function submitQuiz() {
+            let score = 0;
+            
+            // Check each question
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selectedOption && selectedOption.value === correctAnswers[`q${i}`]) {
+                    score++;
+                }
+            }
+            
+            // Display results
+            document.getElementById('climateQuiz').style.display = 'none';
+            quizResults.style.display = 'block';
+            scoreDisplay.textContent = `${score}/${totalQuestions}`;
+            
+            // Custom message based on score
+            if (score === totalQuestions) {
+                resultMessage.textContent = 'Perfect! You have excellent knowledge of climate change in Ghana.';
+            } else if (score >= totalQuestions * 0.7) {
+                resultMessage.textContent = 'Well done! You have good understanding of climate issues.';
+            } else if (score >= totalQuestions * 0.5) {
+                resultMessage.textContent = 'Not bad! You know some basics but could learn more.';
+            } else {
+                resultMessage.textContent = 'Keep learning! Check out our resources to improve your climate knowledge.';
+            }
+            
+            // Scroll to results
+            quizResults.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetQuiz() {
+            // Reset form
+            document.getElementById('climateQuiz').reset();
+            
+            // Hide results and show first question
+            quizResults.style.display = 'none';
+            document.getElementById('climateQuiz').style.display = 'block';
+            
+            // Reset to first question
+            document.querySelectorAll('.quiz-question').forEach(question => {
+                question.classList.remove('active');
+            });
+            document.getElementById('question1').classList.add('active');
+            
+            // Reset progress
+            currentQuestion = 1;
+            quizProgress.style.width = '0%';
+        }
+    </script>
+</body>
+</html>
